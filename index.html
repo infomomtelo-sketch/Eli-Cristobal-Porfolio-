@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Eli Cristobal — Applied AI Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#EDEFF3;
+    --card:#FFFFFF;
+    --ink:#141A22;
+    --slate:#5B6472;
+    --faint:#8A93A1;
+    --line:#DEE2EA;
+    --blue:#2B50E8;
+    --amber:#E8890B;
+    --live:#17A05F;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:"IBM Plex Sans",system-ui,sans-serif;
+    line-height:1.5;
+    padding:28px 18px 48px;
+    display:flex;
+    justify-content:center;
+  }
+  .sheet{
+    width:100%;
+    max-width:840px;
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:14px;
+    overflow:hidden;
+    box-shadow:0 1px 0 rgba(20,26,34,.02),0 18px 40px -28px rgba(20,26,34,.35);
+  }
+
+  /* ---- header ---- */
+  .head{
+    padding:30px 34px 24px;
+    border-bottom:1px solid var(--line);
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+    gap:24px;
+    flex-wrap:wrap;
+  }
+  .name{
+    font-family:"Archivo",sans-serif;
+    font-weight:800;
+    font-size:clamp(30px,7vw,42px);
+    letter-spacing:-.03em;
+    line-height:.98;
+  }
+  .role{
+    margin-top:9px;
+    color:var(--slate);
+    font-size:14.5px;
+    font-weight:500;
+    max-width:42ch;
+  }
+  .tag{
+    font-family:"IBM Plex Mono",monospace;
+    font-size:10.5px;
+    letter-spacing:.12em;
+    text-transform:uppercase;
+    color:var(--faint);
+    text-align:right;
+    line-height:1.9;
+    white-space:nowrap;
+  }
+  .tag .ship{color:var(--amber);font-weight:600}
+  .tag .ship b{color:var(--amber)}
+
+  /* ---- thesis ---- */
+  .thesis{
+    padding:22px 34px;
+    border-bottom:1px solid var(--line);
+    font-family:"Archivo",sans-serif;
+    font-weight:600;
+    font-size:clamp(17px,2.6vw,20px);
+    letter-spacing:-.01em;
+    line-height:1.32;
+  }
+  .thesis .hl{
+    background:linear-gradient(transparent 62%,rgba(232,137,11,.24) 62%);
+    padding:0 1px;
+  }
+
+  /* ---- stack strip ---- */
+  .stack{
+    padding:15px 34px;
+    border-bottom:1px solid var(--line);
+    background:#F7F8FB;
+    display:flex;
+    align-items:baseline;
+    gap:14px;
+    flex-wrap:wrap;
+  }
+  .stack .ey{
+    font-family:"IBM Plex Mono",monospace;
+    font-size:10.5px;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--faint);
+  }
+  .stack .items{
+    font-family:"IBM Plex Mono",monospace;
+    font-size:12.5px;
+    font-weight:500;
+    color:var(--ink);
+    letter-spacing:-.005em;
+  }
+  .stack .items span{color:var(--blue)}
+  .stack .note{
+    font-size:12px;
+    color:var(--slate);
+    margin-left:auto;
+  }
+
+  /* ---- product rows ---- */
+  .list{padding:6px 0 4px}
+  .row{
+    display:grid;
+    grid-template-columns:224px 1fr;
+    gap:20px;
+    padding:16px 34px;
+    border-top:1px solid var(--line);
+  }
+  .row:first-child{border-top:none}
+  .callsign{min-width:0}
+  .csline{display:flex;align-items:center;gap:8px}
+  .dot{
+    width:8px;height:8px;border-radius:50%;
+    background:var(--live);
+    box-shadow:0 0 0 3px rgba(23,160,95,.16);
+    flex:none;
+  }
+  .pname{
+    font-family:"Archivo",sans-serif;
+    font-weight:700;
+    font-size:18px;
+    letter-spacing:-.02em;
+  }
+  .domain{
+    font-family:"IBM Plex Mono",monospace;
+    font-size:11px;
+    color:var(--slate);
+    margin-top:5px;
+    word-break:break-all;
+  }
+  .flag{
+    display:inline-block;
+    margin-top:8px;
+    font-family:"IBM Plex Mono",monospace;
+    font-size:9.5px;
+    letter-spacing:.1em;
+    text-transform:uppercase;
+    color:var(--amber);
+    border:1px solid rgba(232,137,11,.4);
+    border-radius:4px;
+    padding:2px 6px;
+  }
+  .desc{font-size:14px;color:#2C333D}
+  .ai{
+    margin-top:8px;
+    font-family:"IBM Plex Mono",monospace;
+    font-size:11.5px;
+    color:var(--slate);
+    line-height:1.5;
+  }
+  .ai b{color:var(--blue);font-weight:600}
+
+  /* ---- credentials ---- */
+  .creds{
+    padding:18px 34px;
+    border-top:2px solid var(--ink);
+    display:flex;
+    gap:10px 22px;
+    flex-wrap:wrap;
+    align-items:baseline;
+  }
+  .creds .ey{
+    font-family:"IBM Plex Mono",monospace;
+    font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);
+    width:100%;
+  }
+  .creds .item{font-size:13px;font-weight:500}
+  .creds .item .q{color:var(--faint);font-weight:400;font-size:11.5px}
+
+  /* ---- footer ---- */
+  .foot{
+    padding:16px 34px 22px;
+    background:var(--ink);
+    color:#AEB6C2;
+    display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
+    font-family:"IBM Plex Mono",monospace;
+    font-size:11.5px;letter-spacing:.01em;
+  }
+  .foot .a{color:#EDEFF3}
+  .foot .link{color:#8FA6FF}
+
+  @media (max-width:560px){
+    .row{grid-template-columns:1fr;gap:10px}
+    .head,.thesis,.stack,.creds,.foot{padding-left:20px;padding-right:20px}
+    .row{padding-left:20px;padding-right:20px}
+    .stack .note{margin-left:0;flex-basis:100%}
+    .tag{text-align:left}
+  }
+
+  @media print{
+    body{background:#fff;padding:0}
+    .sheet{border:none;border-radius:0;box-shadow:none;max-width:none}
+    .row,.creds{break-inside:avoid}
+    *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  }
+</style>
+</head>
+<body>
+  <main class="sheet">
+    <header class="head">
+      <div>
+        <h1 class="name">Eli Cristobal</h1>
+        <p class="role">Solo founder — builds and operates production AI SaaS end to end. Fresno, CA.</p>
+      </div>
+      <div class="tag">
+        forward&nbsp;deployed<br>/ applied&nbsp;ai&nbsp;engineer<br>
+        <span class="ship">status: <b>shipping</b></span>
+      </div>
+    </header>
+
+    <p class="thesis">
+      Six AI products, <span class="hl">live in production</span>, built and run by one person on one owned stack —
+      auth, role-based access, billing, growth, and AI that stays quiet where it has to. Not prototypes.
+    </p>
+
+    <div class="stack">
+      <span class="ey">the stack</span>
+      <span class="items">Cloudflare Workers&nbsp;<span>·</span>&nbsp;Supabase&nbsp;<span>·</span>&nbsp;Stripe&nbsp;<span>·</span>&nbsp;Anthropic Claude&nbsp;<span>·</span>&nbsp;React / Vite</span>
+      <span class="note">One owner, one spine — every product below runs on it.</span>
+    </div>
+
+    <section class="list">
+
+      <div class="row">
+        <div class="callsign">
+          <div class="csline"><span class="dot"></span><span class="pname">RunP8</span></div>
+          <div class="domain">runp8.com</div>
+        </div>
+        <div>
+          <div class="desc">The suite's home base and AI social-content autopilot — the index every other product ships under.</div>
+          <div class="ai"><b>AI ▸</b> generates and schedules social content on a set-and-forget loop.</div>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="callsign">
+          <div class="csline"><span class="dot"></span><span class="pname">TheJudgy</span></div>
+          <div class="domain">thejudgy.com</div>
+          <span class="flag">most active channel</span>
+        </div>
+        <div>
+          <div class="desc">Argument-settler and roast AI with a full growth engine wrapped around it — SEO schema, a TikTok viral loop, a rewarded-ad economy, and a live-roast streaming rig.</div>
+          <div class="ai"><b>AI ▸</b> judges disputes on demand; the live rig reads stream chat and roasts viewers by name.</div>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="callsign">
+          <div class="csline"><span class="dot"></span><span class="pname">Title22</span></div>
+          <div class="domain">title22.app</div>
+        </div>
+        <div>
+          <div class="desc">Multi-tenant compliance platform for residential care facilities. Four-role RBAC, medication records, multi-facility support, live Stripe billing on a fail-closed entitlement system.</div>
+          <div class="ai"><b>AI ▸</b> daily briefings and documentation-compliance help — deliberately barred from any clinical dosage advice.</div>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="callsign">
+          <div class="csline"><span class="dot"></span><span class="pname">The Bench</span></div>
+          <div class="domain">cali-cert-buddy · workers.dev</div>
+        </div>
+        <div>
+          <div class="desc">A disciplined AI tutor for California licensing exams — trained on the Insurance Code, CDI regulations, and Home Inspection standards.</div>
+          <div class="ai"><b>AI ▸</b> returns cited, exam-grade answers from statute; takes a pasted question or a photo.</div>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="callsign">
+          <div class="csline"><span class="dot"></span><span class="pname">MyRental</span></div>
+          <div class="domain">myrental.space</div>
+        </div>
+        <div>
+          <div class="desc">The anti-lock-in rental platform — $29/mo flat, unlimited properties, your own Stripe for rent, and one-click export of everything, anytime.</div>
+          <div class="ai"><b>AI ▸</b> AI-powered property inspections, live.</div>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="callsign">
+          <div class="csline"><span class="dot"></span><span class="pname">Fixly</span></div>
+          <div class="domain">letsfixly.com</div>
+        </div>
+        <div>
+          <div class="desc">Fixed-price home services and AI rental condition reports, dispatched to nearby 1099 pros by SMS — first to claim wins. Fresno &amp; Central Valley.</div>
+          <div class="ai"><b>AI ▸</b> builds the condition report and routes each job to the right local pro.</div>
+        </div>
+      </div>
+
+    </section>
+
+    <section class="creds">
+      <span class="ey">licensed in the domains I build for</span>
+      <span class="item">RCFE / CBRC Administrator</span>
+      <span class="item">Certified Home Inspector</span>
+      <span class="item">Licensed Property Manager</span>
+      <span class="item">CA Property &amp; Casualty Insurance <span class="q">(in progress)</span></span>
+    </section>
+
+    <footer class="foot">
+      <span class="a">built solo · owned infrastructure · no platform lock-in</span>
+      <span>contact · <span class="link">connect@runp8.com</span></span>
+    </footer>
+  </main>
+</body>
+</html>
